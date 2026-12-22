@@ -143,6 +143,10 @@ class ModuleTests(unittest.TestCase):
 
 
 class NetTests(unittest.TestCase):
+    def setUp(self):
+        # Net.counter is class-level, so nets made by other tests advance it
+        Net.counter = 1
+
     def test_net_auto_numbering(self):
         n1, n2, n3 = Net(), Net(), Net()
         assert n1.code == 1

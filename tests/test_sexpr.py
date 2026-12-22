@@ -6,6 +6,19 @@ from pykicad.module import Drill
 
 
 class ASTTests(unittest.TestCase):
+    def setUp(self):
+        # from_schema sets these on AST itself, so AST subclasses inherit them
+        self.saved = dict((key, AST.__dict__[key])
+                          for key in ('tag', 'schema', '_parser')
+                          if key in AST.__dict__)
+
+    def tearDown(self):
+        for key in ('tag', 'schema', '_parser'):
+            if key in self.saved:
+                setattr(AST, key, self.saved[key])
+            elif key in AST.__dict__:
+                delattr(AST, key)
+
     def test_unicode(self):
         AST.from_schema('sexpr', text)
         ast = AST.parse('(sexpr ü)')
